@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Watch Together – Birlikte video izleme odası">
+    <title>Watch Together – Oda</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <!-- Background -->
+    <div class="bg-gradient-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <!-- Username Modal -->
+    <div id="username-modal" class="modal-overlay">
+        <div class="modal">
+            <h2>👋 Hoş geldin!</h2>
+            <p>Odaya katılmak için bir kullanıcı adı seç.</p>
+            <div class="input-group">
+                <input type="text" id="username-input" class="input" placeholder="Kullanıcı adını gir..." maxlength="20" autofocus>
+            </div>
+            <button id="username-submit" class="btn btn-primary btn-full">Odaya Gir</button>
+        </div>
+    </div>
+
+    <!-- Room Container -->
+    <div class="room-container" style="display:none" id="room-app">
+        <!-- Top Bar -->
+        <div class="room-topbar">
+            <div class="topbar-left">
+                <a href="/" class="topbar-logo">
+                    <div class="mini-logo">🎬</div>
+                    <span>Watch Together</span>
+                </a>
+                <div class="room-id-badge">
+                    Oda: <code id="room-id-display">---</code>
+                    <button class="copy-btn" id="copy-room-btn" title="Oda kodunu kopyala">📋</button>
+                </div>
+            </div>
+            <div class="topbar-right">
+                <div class="user-count">
+                    <span class="dot"></span>
+                    <span id="user-count-text">1 kişi</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="room-main">
+            <!-- Video Section -->
+            <div class="video-section">
+                <!-- URL Bar -->
+                <div class="url-bar">
+                    <input type="text" class="url-input" id="video-url-input" placeholder="YouTube veya video linki yapıştır...">
+                    <button class="load-btn" id="load-video-btn">▶ Yükle</button>
+                </div>
+
+                <!-- Player -->
+                <div class="video-player-wrapper" id="player-wrapper">
+                    <div class="placeholder" id="player-placeholder">
+                        <div class="placeholder-icon">🎬</div>
+                        <p>Henüz bir video yüklenmedi</p>
+                        <p class="sub">Yukarıdaki alana bir YouTube ya da video linki yapıştır</p>
+                    </div>
+                    <div id="player-container" style="display:none;"></div>
+                </div>
+            </div>
+
+            <!-- Chat Sidebar -->
+            <div class="chat-sidebar" id="chat-sidebar">
+                <div class="chat-header">
+                    <h3>💬 Sohbet</h3>
+                    <button class="chat-toggle-btn" id="close-chat-btn">✕</button>
+                </div>
+                <div class="chat-messages" id="chat-messages"></div>
+                <div class="chat-input-area">
+                    <input type="text" id="chat-input" placeholder="Mesaj yaz..." maxlength="500">
+                    <button class="send-btn" id="send-chat-btn">➤</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Chat Toggle -->
+    <button class="mobile-chat-btn" id="mobile-chat-btn" style="display:none">💬</button>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Watch Together - Arkadaşlarınla birlikte video izle. Oda oluştur, link paylaş, senkronize izle.">
+    <title>Watch Together – Birlikte İzle</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <!-- Background -->
+    <div class="bg-gradient-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <div class="landing-container">
+        <div class="landing-hero">
+            <!-- Logo -->
+            <div class="landing-logo">
+                <div class="logo-icon">🎬</div>
+                <div class="logo-text">Watch Together</div>
+            </div>
+
+            <h1>
+                Arkadaşlarınla<br>
+                <span class="gradient-text">Birlikte İzle</span>
+            </h1>
+            <p>Bir oda oluştur, YouTube veya herhangi bir video linkini paylaş ve gerçek zamanlı senkronize izle.</p>
+
+            <!-- Action Cards -->
+            <div class="action-cards">
+                <!-- Create Room -->
+                <div class="action-card">
+                    <div class="card-icon">🚀</div>
+                    <h3>Oda Oluştur</h3>
+                    <p>Yeni bir izleme odası oluştur ve arkadaşlarını davet et.</p>
+                    <button id="create-room-btn" class="btn btn-primary btn-full">Oda Oluştur</button>
+                </div>
+
+                <!-- Join Room -->
+                <div class="action-card">
+                    <div class="card-icon">🔗</div>
+                    <h3>Odaya Katıl</h3>
+                    <p>Mevcut bir odaya kod ile katıl.</p>
+                    <div class="input-group">
+                        <input type="text" id="room-code-input" class="input" placeholder="Oda kodunu gir..." maxlength="8">
+                        <button id="join-room-btn" class="btn btn-secondary btn-full">Katıl</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const createBtn = document.getElementById('create-room-btn');
+        const joinBtn = document.getElementById('join-room-btn');
+        const roomCodeInput = document.getElementById('room-code-input');
+
+        createBtn.addEventListener('click', async () => {
+            createBtn.textContent = 'Oluşturuluyor...';
+            createBtn.disabled = true;
+            try {
+                const res = await fetch('/api/create-room');
+                const data = await res.json();
+                window.location.href = `/room?id=${data.roomId}`;
+            } catch (err) {
+                alert('Oda oluşturulurken bir hata oluştu.');
+                createBtn.textContent = 'Oda Oluştur';
+                createBtn.disabled = false;
+            }
+        });
+
+        joinBtn.addEventListener('click', () => {
+            const code = roomCodeInput.value.trim();
+            if (!code) {
+                roomCodeInput.focus();
+                roomCodeInput.style.borderColor = '#f87171';
+                setTimeout(() => roomCodeInput.style.borderColor = '', 1500);
+                return;
+            }
+            window.location.href = `/room?id=${code}`;
+        });
+
+        roomCodeInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') joinBtn.click();
+        });
+    </script>
+</body>
+</html>
